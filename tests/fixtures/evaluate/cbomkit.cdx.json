@@ -1,0 +1,58 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "version": 1,
+ "metadata": {
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "CBOMkit",
+     "version": "2.3.0"
+    }
+   ]
+  }
+ },
+ "components": [
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "aes256-gcm-168",
+   "name": "AES256-GCM",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae",
+     "mode": "gcm",
+     "parameterSetIdentifier": "256"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "/src/crypto_showcase.py",
+      "line": 168
+     }
+    ]
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "hmac-sha256-115",
+   "name": "HMAC-SHA256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "mac"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "/src/crypto_showcase.py",
+      "line": 115
+     }
+    ]
+   }
+  }
+ ]
+}

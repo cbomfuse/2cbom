@@ -11,9 +11,10 @@ Pure Python 3.10+, no runtime dependencies (`jsonschema` is optional).
 
 ```
 pip install -e ".[dev]"
-python -m pytest -q                      # 158 tests (one also compares with the orchestrator when installed)
+python -m pytest -q                      # 168 tests (six need the orchestrator and are skipped without it)
 twocbom merge examples/*.json -o merged.2cbom.json --cyclonedx merged.cdx.json --report report.md --trace trace.json
 twocbom merge cboms/*.json -o merged.2cbom.json --benchmark ../orch/results/latest   # use an orchestrator run
+twocbom evaluate ../orch/results/latest  # merge every baseline case of a run and score it against the ground truth
 twocbom benchmark ../orch/results/latest
 twocbom reconcile ../orch/results/latest --tool-a cbomkit --tool-b cdxgen --category "language=Java;assetType=algorithm" --attribute parameterSet
 twocbom validate merged.2cbom.json
@@ -78,6 +79,8 @@ knowledge/                     declarative KB: catalogue.json (≈70 families, p
                                OIDs), aliases.json (lexicon), tools.json (trust profiles), policies.json
 benchmark.py                   orchestrator runs: benchmark tool profiles, reliability priors and a
                                dependency-free port of the orchestrator's reconcile() (scoring models 1.0, 1.1)
+evaluate.py                    orchestrator runs: merge each baseline case, score the merge with the
+                               orchestrator's evaluator next to the tools and their concatenation
 ```
 
 The engine is a classic expert-system architecture: facts are immutable
@@ -105,6 +108,10 @@ they yield 27 canonical assets from 30 raw detections, among them:
 | `2cbom:cert:fp:sha256:8f43…` | IBM (by DN) + 1.7 scanner (by fingerprint) | quantum-vulnerable (RSA) |
 | `2cbom:proto:tls-1.2` | CBOMkit + IBM (suites decomposed to `tdea-cbc`, `sha1`, …) | classically weak (3DES/SHA-1 suite) |
 | `2cbom:proto:tls-1.3` | cdxgen + 1.7 scanner (hybrid group + RSA certificate) | quantum-vulnerable (authentication) |
+
+The example is built to exercise the formats and rules; real tool outputs, scored against an exact ground
+truth, come from the baseline corpus (see
+[Checking a merge against the baseline ground truth](#checking-a-merge-against-the-baseline-ground-truth)).
 
 ## Profiles and findings
 
@@ -196,6 +203,43 @@ generic `cbom`). This matters for tools that list a helper library first
 (cdxgen lists `dosai` before itself). A CBOM without `metadata.tools` is
 attributed to its `metadata.component` only when that name is exactly a known
 alias, which is how CBOM-Lens identifies itself.
+
+## Checking a merge against the baseline ground truth
+
+`examples/` exercises the merge rules; it cannot tell whether a merge is right.  The
+[cbomfuse/baseline](https://github.com/cbomfuse/baseline) corpus can, because every asset and every
+occurrence in its six cases is recorded.  2CBOM does not ship a copy of it (its inputs are tool outputs,
+not programs); it takes the corpus, and the tools' outputs on it, from an orchestrator run:
+
+```
+pip install -e ../orch/orchestrator          # scoring uses the orchestrator's evaluator; merging does not
+twocbom evaluate ../orch/results/latest      # or results/<run-id>
+```
+
+For each case of the run, `evaluate` merges the CBOMs of every tool that produced one, projects the merge
+onto CycloneDX and scores it against the ground truth that run used: the baseline checkout recorded in its
+manifest, or another one with `--baseline PATH`.  Every tool is re-scored the same way, and so is the
+*concatenation*, all of a case's tool CBOMs in one document without fusion, so every row comes from one
+scorer, one scoring model and one baseline commit.  Paths are made case-relative before merging (tools
+prefix mount points and work directories), so that two tools reporting the same line agree.  The table
+gives score, recall, precision, completeness, correctness, locality and true and false positives per CBOM
+and per case.  `RUN/twocbom/evaluation/` (or `-o DIR`) receives `evaluation.json` (shaped like a
+scorecard, so `twocbom reconcile` reads it), `report.md`, and each case's `merged.2cbom.json` with the
+scored `merged.cdx.json`.
+
+`--calibration` chooses how conflicts are settled; repeat it to get one row per mode:
+
+* `none` (default): the packaged, hand-set tool profiles;
+* `held-out`: tool profiles and priors computed from the run's other cases (for a language case, the
+  other languages), so the benchmark never saw the case it settles;
+* `in-sample`: the benchmark of the whole run, the merged case included.  This is what
+  `twocbom merge --benchmark RUN` does on the corpus, and it overstates what calibration buys.
+
+Read the rows with care.  A tool covers the cases it supports and the merge every case that at least one
+tool covers, so `report.md` also compares each tool with the merge on the tool's own cases.  The
+orchestrator credits every detection that matches an asset, so duplicates are not false positives, which
+flatters the concatenation's precision.  What is scored is the CycloneDX projection, which is what a
+consumer of 2CBOM reads.
 
 ## Positioning
 

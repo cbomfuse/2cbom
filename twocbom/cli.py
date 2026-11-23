@@ -6,6 +6,8 @@
     twocbom benchmark RUN_DIR
     twocbom reconcile RUN_DIR --tool-a cbomkit --tool-b cdxgen [--category "language=Java;assetType=algorithm"]
                       [--attribute parameterSet] [--json]
+    twocbom evaluate RUN_DIR [-o OUT_DIR] [--baseline PATH] [--case ID]... [--profile strict|core]
+                     [--calibration none|held-out|in-sample]...
     twocbom validate merged.2cbom.json
     twocbom inspect input.json
     twocbom canon "AES/GCM/NoPadding" ["SHA256withRSA" ...]
@@ -17,11 +19,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 from . import __version__
 from .benchmark import BenchmarkError, load_benchmark
 from .canonical import jcs_dumps, parse_algorithm, parse_cipher_suite
+from .evaluate import CALIBRATIONS, EvaluationError, evaluate_run, summary_text
 from .export import to_cyclonedx, to_markdown
 from .ingest import detect_format, ingest_file, load_json
 from .merge import MergeOptions, merge_files
@@ -194,6 +198,22 @@ def cmd_reconcile(args) -> int:
     return 0
 
 
+def cmd_evaluate(args) -> int:
+    out = args.output or os.path.join(args.run, "twocbom", "evaluation")
+    try:
+        doc = evaluate_run(args.run, out_dir=out, baseline=args.baseline, cases=args.case, profile=args.profile,
+                           calibrations=args.calibration or ["none"])
+    except (EvaluationError, BenchmarkError) as exc:
+        print(f"twocbom: {exc}", file=sys.stderr)
+        return 2
+    print(summary_text(doc))
+    print()
+    print(f"  evaluation   {os.path.join(out, 'evaluation.json')}")
+    print(f"  report       {os.path.join(out, 'report.md')}")
+    print(f"  merges       {os.path.join(out, '<case>', 'merged.2cbom.json')} (and the scored merged.cdx.json)")
+    return 0
+
+
 def cmd_rules(args) -> int:
     from .rules import rule_catalogue
     for r in rule_catalogue():
@@ -244,6 +264,19 @@ def main(argv=None) -> int:
     p.add_argument("--value-b", help="tool B's value")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_reconcile)
+
+    p = sub.add_parser("evaluate", help="merge each case of an orchestrator run and score the merges, their "
+                                        "concatenation and the tools against the baseline ground truth")
+    p.add_argument("run", help="orchestrator run directory (results/<run-id> or results/latest)")
+    p.add_argument("-o", "--output", help="output directory (default: RUN/twocbom/evaluation)")
+    p.add_argument("--baseline", metavar="PATH",
+                   help="baseline checkout to score against (default: the checkout the run used)")
+    p.add_argument("--case", action="append", help="evaluate only this case (repeatable)")
+    p.add_argument("--profile", choices=("strict", "core"), default="strict")
+    p.add_argument("--calibration", action="append", choices=CALIBRATIONS,
+                   help="none: packaged tool profiles (default); held-out: settle conflicts with a benchmark built "
+                        "from the run's other cases; in-sample: from all cases (repeatable, one row each)")
+    p.set_defaults(func=cmd_evaluate)
 
     p = sub.add_parser("validate", help="validate a 2CBOM document")
     p.add_argument("document")

@@ -1,0 +1,999 @@
+{
+ "corpus": "cbom-ground-truth",
+ "language": "Python",
+ "file": "crypto_showcase.py",
+ "generated": "2026-10-29T17:09:05Z",
+ "conventions": {
+  "line": "1-based",
+  "column": "1-based Unicode code points",
+  "end": "exclusive",
+  "charOffset": "0-based code-point offset from file start",
+  "byteOffset": "0-based UTF-8 byte offset from file start",
+  "cyclonedxOffset": "column - 1"
+ },
+ "assets": [
+  {
+   "id": "sha-256",
+   "kind": "algorithm",
+   "bomRef": "crypto/algorithm/sha-256",
+   "implicit": false,
+   "functions": [
+    "digest"
+   ],
+   "occurrences": [
+    {
+     "id": "PY-039",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-054",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-056",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-060",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-134",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-135",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-140",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-143",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-145",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-148",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-150",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-155",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-158",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-163",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-190",
+     "relation": "direct"
+    }
+   ],
+   "properties": {
+    "id": "sha-256",
+    "name": "SHA-256",
+    "primitive": "hash",
+    "family": "SHA-2",
+    "parameterSetIdentifier": "256",
+    "mode": null,
+    "padding": null,
+    "curve": null,
+    "classicalSecurityLevel": 128,
+    "nistQuantumSecurityLevel": 2,
+    "oid": "2.16.840.1.101.3.4.2.1",
+    "standards": [
+     "FIPS 180-4"
+    ],
+    "nistStatus": "Approved",
+    "cnsa2": "Not CNSA 2.0 (requires SHA-384/SHA-512)",
+    "quantum": "Generic quantum speed-up only (Grover/BHT)",
+    "dependsOn": [],
+    "note": "Collision resistance 128 bits; reference point of NIST PQ category 2.",
+    "implicit": false
+   }
+  },
+  {
+   "id": "md5",
+   "kind": "algorithm",
+   "bomRef": "crypto/algorithm/md5",
+   "implicit": false,
+   "functions": [
+    "digest"
+   ],
+   "occurrences": [
+    {
+     "id": "PY-046",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-047",
+     "relation": "direct"
+    }
+   ],
+   "properties": {
+    "id": "md5",
+    "name": "MD5",
+    "primitive": "hash",
+    "family": "MD5",
+    "parameterSetIdentifier": "128",
+    "mode": null,
+    "padding": null,
+    "curve": null,
+    "classicalSecurityLevel": 18,
+    "nistQuantumSecurityLevel": 0,
+    "oid": "1.2.840.113549.2.5",
+    "standards": [
+     "RFC 1321",
+     "RFC 6151"
+    ],
+    "nistStatus": "Not approved (collisions found in seconds)",
+    "cnsa2": "Not CNSA 2.0",
+    "quantum": "Already broken classically",
+    "dependsOn": [],
+    "note": "classicalSecurityLevel reflects the ~2^18 practical collision attack.",
+    "implicit": false
+   }
+  },
+  {
+   "id": "hmac-sha256",
+   "kind": "algorithm",
+   "bomRef": "crypto/algorithm/hmac-sha256",
+   "implicit": false,
+   "functions": [
+    "tag"
+   ],
+   "occurrences": [
+    {
+     "id": "PY-053",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-054",
+     "relation": "parameter:sha-256"
+    }
+   ],
+   "properties": {
+    "id": "hmac-sha256",
+    "name": "HMAC-SHA256",
+    "primitive": "mac",
+    "family": "HMAC",
+    "parameterSetIdentifier": "256",
+    "mode": null,
+    "padding": null,
+    "curve": null,
+    "classicalSecurityLevel": 256,
+    "nistQuantumSecurityLevel": 5,
+    "oid": "1.2.840.113549.2.9",
+    "standards": [
+     "FIPS 198-1",
+     "RFC 2104"
+    ],
+    "nistStatus": "Approved (key >= 112 bits required; this corpus uses a 24-bit test key)",
+    "cnsa2": "Not CNSA 2.0 (SHA-384+ required)",
+    "quantum": "Generic quantum speed-up only (Grover/BHT)",
+    "dependsOn": [
+     "sha-256"
+    ],
+    "note": "Algorithm-level strength assumes a >=256-bit key; see m.hmac-key for the actual key.",
+    "implicit": false
+   }
+  },
+  {
+   "id": "aes-256-gcm",
+   "kind": "algorithm",
+   "bomRef": "crypto/algorithm/aes-256-gcm",
+   "implicit": false,
+   "functions": [
+    "decrypt",
+    "encrypt"
+   ],
+   "occurrences": [
+    {
+     "id": "PY-079",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-080",
+     "relation": "direct"
+    },
+    {
+     "id": "PY-081",
+     "relation": "direct"
+    }
+   ],
+   "properties": {
+    "id": "aes-256-gcm",
+    "name": "AES-256-GCM",
+    "primitive": "ae",
+    "family": "AES",
+    "parameterSetIdentifier": "256",
+    "mode": "gcm",
+    "padding": null,
+    "curve": null,
+    "classicalSecurityLevel": 256,
+    "nistQuantumSecurityLevel": 5,
+    "oid": "2.16.840.1.101.3.4.1.46",
+    "standards": [
+     "FIPS 197",
+     "SP 800-38D"
+    ],
+    "nistStatus": "Approved",
+    "cnsa2": "CNSA 2.0 compliant (AES-256)",
+    "quantum": "Generic quantum speed-up only (Grover/BHT)",
+    "dependsOn": [],
+    "note": "128-bit tag, 96-bit IV. Hard-coded key/IV in S11 are a published test vector.",
+    "implicit": false
+   }
+  },
+  {
+   "id": "m.gcm-key",
+   "kind": "related-crypto-material",
+   "bomRef": "crypto/related-crypto-material/gcm-key",
+   "implicit": false,
+   "functions": [],
+   "occurrences": [
+    {
+     "id": "PY-033",
+     "relation": "direct"
+    }
+   ],
+   "properties": {
+    "id": "m.gcm-key",
+    "name": "AES-256-GCM key",
+    "type": "secret-key",
+    "size": 256,
+    "provenance": "hardcoded",
+    "algorithmRef": "aes-256-gcm",
+    "scenario": "S11",
+    "value": "feffe992...",
+    "note": "GCM spec test case 16"
+   }
+  }
+ ],
+ "occurrences": [
+  {
+   "id": "PY-033",
+   "file": "crypto_showcase.py",
+   "scenario": "S11",
+   "scope": "<module>",
+   "role": "mat",
+   "kind": "mat",
+   "qualifier": null,
+   "asset": "m.gcm-key",
+   "parent": null,
+   "produces": [],
+   "symbol": null,
+   "library": "lib.py-stdlib",
+   "note": null,
+   "start": {
+    "line": 54,
+    "column": 1,
+    "charOffset": 2151,
+    "byteOffset": 2151
+   },
+   "end": {
+    "line": 54,
+    "column": 92,
+    "charOffset": 2242,
+    "byteOffset": 2242
+   },
+   "length": {
+    "chars": 91,
+    "bytes": 91
+   },
+   "nesting": 0,
+   "evidence": "GCM_KEY = bytes.fromhex(\"feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308\")"
+  },
+  {
+   "id": "PY-039",
+   "file": "crypto_showcase.py",
+   "scenario": "S01",
+   "scope": "s01_sha256",
+   "role": "op:digest",
+   "kind": "op",
+   "qualifier": "digest",
+   "asset": "sha-256",
+   "parent": null,
+   "produces": [],
+   "symbol": "hashlib.sha256",
+   "library": "lib.py-stdlib",
+   "note": null,
+   "start": {
+    "line": 86,
+    "column": 28,
+    "charOffset": 3282,
+    "byteOffset": 3282
+   },
+   "end": {
+    "line": 86,
+    "column": 51,
+    "charOffset": 3305,
+    "byteOffset": 3305
+   },
+   "length": {
+    "chars": 23,
+    "bytes": 23
+   },
+   "nesting": 0,
+   "evidence": "hashlib.sha256(MESSAGE)"
+  },
+  {
+   "id": "PY-046",
+   "file": "crypto_showcase.py",
+   "scenario": "S03",
+   "scope": "s03_legacy_hashes",
+   "role": "op:digest",
+   "kind": "op",
+   "qualifier": "digest",
+   "asset": "md5",
+   "parent": null,
+   "produces": [],
+   "symbol": "hashlib.md5",
+   "library": "lib.py-stdlib",
+   "note": null,
+   "start": {
+    "line": 100,
+    "column": 11,
+    "charOffset": 3734,
+    "byteOffset": 3734
+   },
+   "end": {
+    "line": 100,
+    "column": 54,
+    "charOffset": 3777,
+    "byteOffset": 3777
+   },
+   "length": {
+    "chars": 43,
+    "bytes": 43
+   },
+   "nesting": 0,
+   "evidence": "hashlib.md5(MESSAGE, usedforsecurity=False)"
+  },
+  {
+   "id": "PY-047",
+   "file": "crypto_showcase.py",
+   "scenario": "S03",
+   "scope": "s03_legacy_hashes",
+   "role": "prm:usedforsecurity",
+   "kind": "prm",
+   "qualifier": "usedforsecurity",
+   "asset": "md5",
+   "parent": null,
+   "produces": [],
+   "symbol": null,
+   "library": "lib.py-stdlib",
+   "note": "usedforsecurity",
+   "start": {
+    "line": 100,
+    "column": 32,
+    "charOffset": 3755,
+    "byteOffset": 3755
+   },
+   "end": {
+    "line": 100,
+    "column": 53,
+    "charOffset": 3776,
+    "byteOffset": 3776
+   },
+   "length": {
+    "chars": 21,
+    "bytes": 21
+   },
+   "nesting": 1,
+   "evidence": "usedforsecurity=False"
+  },
+  {
+   "id": "PY-053",
+   "file": "crypto_showcase.py",
+   "scenario": "S05",
+   "scope": "s05_hmac_sha256",
+   "role": "op:tag",
+   "kind": "op",
+   "qualifier": "tag",
+   "asset": "hmac-sha256",
+   "parent": null,
+   "produces": [],
+   "symbol": "hmac.new",
+   "library": "lib.py-stdlib",
+   "note": null,
+   "start": {
+    "line": 115,
+    "column": 11,
+    "charOffset": 4148,
+    "byteOffset": 4148
+   },
+   "end": {
+    "line": 115,
+    "column": 54,
+    "charOffset": 4191,
+    "byteOffset": 4191
+   },
+   "length": {
+    "chars": 43,
+    "bytes": 43
+   },
+   "nesting": 0,
+   "evidence": "hmac.new(HMAC_KEY, MESSAGE, hashlib.sha256)"
+  },
+  {
+   "id": "PY-054",
+   "file": "crypto_showcase.py",
+   "scenario": "S05",
+   "scope": "s05_hmac_sha256",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "hmac-sha256",
+   "produces": [],
+   "symbol": "hashlib.sha256",
+   "library": "lib.py-stdlib",
+   "note": "digestmod",
+   "start": {
+    "line": 115,
+    "column": 39,
+    "charOffset": 4176,
+    "byteOffset": 4176
+   },
+   "end": {
+    "line": 115,
+    "column": 53,
+    "charOffset": 4190,
+    "byteOffset": 4190
+   },
+   "length": {
+    "chars": 14,
+    "bytes": 14
+   },
+   "nesting": 1,
+   "evidence": "hashlib.sha256"
+  },
+  {
+   "id": "PY-056",
+   "file": "crypto_showcase.py",
+   "scenario": "S06",
+   "scope": "s06_hkdf_sha256",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "hkdf-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 122,
+    "column": 19,
+    "charOffset": 4338,
+    "byteOffset": 4338
+   },
+   "end": {
+    "line": 122,
+    "column": 34,
+    "charOffset": 4353,
+    "byteOffset": 4353
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 1,
+   "evidence": "hashes.SHA256()"
+  },
+  {
+   "id": "PY-060",
+   "file": "crypto_showcase.py",
+   "scenario": "S07",
+   "scope": "s07_pbkdf2",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "pbkdf2-hmac-sha256",
+   "produces": [],
+   "symbol": null,
+   "library": "lib.py-stdlib",
+   "note": "hash-name-string",
+   "start": {
+    "line": 133,
+    "column": 9,
+    "charOffset": 4585,
+    "byteOffset": 4585
+   },
+   "end": {
+    "line": 133,
+    "column": 17,
+    "charOffset": 4593,
+    "byteOffset": 4593
+   },
+   "length": {
+    "chars": 8,
+    "bytes": 8
+   },
+   "nesting": 1,
+   "evidence": "\"sha256\""
+  },
+  {
+   "id": "PY-079",
+   "file": "crypto_showcase.py",
+   "scenario": "S11",
+   "scope": "s11_aes256_gcm",
+   "role": "ctor",
+   "kind": "ctor",
+   "qualifier": null,
+   "asset": "aes-256-gcm",
+   "parent": null,
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
+   "library": "lib.pyca",
+   "note": "keysize-from-key",
+   "start": {
+    "line": 168,
+    "column": 12,
+    "charOffset": 5440,
+    "byteOffset": 5440
+   },
+   "end": {
+    "line": 168,
+    "column": 27,
+    "charOffset": 5455,
+    "byteOffset": 5455
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 0,
+   "evidence": "AESGCM(GCM_KEY)"
+  },
+  {
+   "id": "PY-080",
+   "file": "crypto_showcase.py",
+   "scenario": "S11",
+   "scope": "s11_aes256_gcm",
+   "role": "op:encrypt",
+   "kind": "op",
+   "qualifier": "encrypt",
+   "asset": "aes-256-gcm",
+   "parent": null,
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.ciphers.aead.AESGCM.encrypt",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 169,
+    "column": 14,
+    "charOffset": 5469,
+    "byteOffset": 5469
+   },
+   "end": {
+    "line": 169,
+    "column": 58,
+    "charOffset": 5513,
+    "byteOffset": 5513
+   },
+   "length": {
+    "chars": 44,
+    "bytes": 44
+   },
+   "nesting": 0,
+   "evidence": "aead.encrypt(GCM_IV, GCM_PLAINTEXT, GCM_AAD)"
+  },
+  {
+   "id": "PY-081",
+   "file": "crypto_showcase.py",
+   "scenario": "S11",
+   "scope": "s11_aes256_gcm",
+   "role": "op:decrypt",
+   "kind": "op",
+   "qualifier": "decrypt",
+   "asset": "aes-256-gcm",
+   "parent": null,
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.ciphers.aead.AESGCM.decrypt",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 171,
+    "column": 14,
+    "charOffset": 5576,
+    "byteOffset": 5576
+   },
+   "end": {
+    "line": 171,
+    "column": 51,
+    "charOffset": 5613,
+    "byteOffset": 5613
+   },
+   "length": {
+    "chars": 37,
+    "bytes": 37
+   },
+   "nesting": 0,
+   "evidence": "aead.decrypt(GCM_IV, sealed, GCM_AAD)"
+  },
+  {
+   "id": "PY-134",
+   "file": "crypto_showcase.py",
+   "scenario": "S17",
+   "scope": "s17_rsa3072",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "mgf1-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 238,
+    "column": 31,
+    "charOffset": 8366,
+    "byteOffset": 8366
+   },
+   "end": {
+    "line": 238,
+    "column": 46,
+    "charOffset": 8381,
+    "byteOffset": 8381
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 2,
+   "evidence": "hashes.SHA256()"
+  },
+  {
+   "id": "PY-135",
+   "file": "crypto_showcase.py",
+   "scenario": "S17",
+   "scope": "s17_rsa3072",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "rsa-oaep-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 239,
+    "column": 19,
+    "charOffset": 8402,
+    "byteOffset": 8402
+   },
+   "end": {
+    "line": 239,
+    "column": 34,
+    "charOffset": 8417,
+    "byteOffset": 8417
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 1,
+   "evidence": "hashes.SHA256()"
+  },
+  {
+   "id": "PY-140",
+   "file": "crypto_showcase.py",
+   "scenario": "S17",
+   "scope": "s17_rsa3072",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "mgf1-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 247,
+    "column": 31,
+    "charOffset": 8685,
+    "byteOffset": 8685
+   },
+   "end": {
+    "line": 247,
+    "column": 46,
+    "charOffset": 8700,
+    "byteOffset": 8700
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 2,
+   "evidence": "hashes.SHA256()"
+  },
+  {
+   "id": "PY-143",
+   "file": "crypto_showcase.py",
+   "scenario": "S17",
+   "scope": "s17_rsa3072",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "rsassa-pss-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 250,
+    "column": 48,
+    "charOffset": 8780,
+    "byteOffset": 8780
+   },
+   "end": {
+    "line": 250,
+    "column": 63,
+    "charOffset": 8795,
+    "byteOffset": 8795
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 1,
+   "evidence": "hashes.SHA256()"
+  },
+  {
+   "id": "PY-145",
+   "file": "crypto_showcase.py",
+   "scenario": "S17",
+   "scope": "s17_rsa3072",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "rsassa-pss-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 251,
+    "column": 70,
+    "charOffset": 8866,
+    "byteOffset": 8866
+   },
+   "end": {
+    "line": 251,
+    "column": 85,
+    "charOffset": 8881,
+    "byteOffset": 8881
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 1,
+   "evidence": "hashes.SHA256()"
+  },
+  {
+   "id": "PY-148",
+   "file": "crypto_showcase.py",
+   "scenario": "S17",
+   "scope": "s17_rsa3072",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "rsassa-pkcs1v15-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 255,
+    "column": 50,
+    "charOffset": 9024,
+    "byteOffset": 9024
+   },
+   "end": {
+    "line": 255,
+    "column": 65,
+    "charOffset": 9039,
+    "byteOffset": 9039
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 1,
+   "evidence": "hashes.SHA256()"
+  },
+  {
+   "id": "PY-150",
+   "file": "crypto_showcase.py",
+   "scenario": "S17",
+   "scope": "s17_rsa3072",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "rsassa-pkcs1v15-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 256,
+    "column": 72,
+    "charOffset": 9112,
+    "byteOffset": 9112
+   },
+   "end": {
+    "line": 256,
+    "column": 87,
+    "charOffset": 9127,
+    "byteOffset": 9127
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 1,
+   "evidence": "hashes.SHA256()"
+  },
+  {
+   "id": "PY-155",
+   "file": "crypto_showcase.py",
+   "scenario": "S18",
+   "scope": "s18_ecdsa_p256",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "ecdsa-p256-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 263,
+    "column": 52,
+    "charOffset": 9362,
+    "byteOffset": 9362
+   },
+   "end": {
+    "line": 263,
+    "column": 67,
+    "charOffset": 9377,
+    "byteOffset": 9377
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 2,
+   "evidence": "hashes.SHA256()"
+  },
+  {
+   "id": "PY-158",
+   "file": "crypto_showcase.py",
+   "scenario": "S18",
+   "scope": "s18_ecdsa_p256",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "ecdsa-p256-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 264,
+    "column": 88,
+    "charOffset": 9467,
+    "byteOffset": 9467
+   },
+   "end": {
+    "line": 264,
+    "column": 103,
+    "charOffset": 9482,
+    "byteOffset": 9482
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 2,
+   "evidence": "hashes.SHA256()"
+  },
+  {
+   "id": "PY-163",
+   "file": "crypto_showcase.py",
+   "scenario": "S20",
+   "scope": "derive_session_key",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "hkdf-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 278,
+    "column": 27,
+    "charOffset": 9996,
+    "byteOffset": 9996
+   },
+   "end": {
+    "line": 278,
+    "column": 42,
+    "charOffset": 10011,
+    "byteOffset": 10011
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 1,
+   "evidence": "hashes.SHA256()"
+  },
+  {
+   "id": "PY-190",
+   "file": "crypto_showcase.py",
+   "scenario": "S23",
+   "scope": "s23_x509_self_signed",
+   "role": "alg",
+   "kind": "alg",
+   "qualifier": null,
+   "asset": "sha-256",
+   "parent": "ecdsa-p256-sha256",
+   "produces": [],
+   "symbol": "cryptography.hazmat.primitives.hashes.SHA256",
+   "library": "lib.pyca",
+   "note": null,
+   "start": {
+    "line": 332,
+    "column": 37,
+    "charOffset": 12203,
+    "byteOffset": 12203
+   },
+   "end": {
+    "line": 332,
+    "column": 52,
+    "charOffset": 12218,
+    "byteOffset": 12218
+   },
+   "length": {
+    "chars": 15,
+    "bytes": 15
+   },
+   "nesting": 1,
+   "evidence": "hashes.SHA256()"
+  }
+ ],
+ "libraries": [],
+ "nonAssetMentions": [],
+ "notes": [
+  "Cut from Python/ground-truth.json: sha-256, md5, aes-256-gcm, hmac-sha256, m.gcm-key."
+ ]
+}

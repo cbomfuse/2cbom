@@ -134,7 +134,12 @@ def test_reconcile_matches_a_live_orchestrator_when_installed():
             attr = rng.choice(attrs)
             expected = theirs.reconcile(a, b, cat, attr).to_dict()
             expected.pop("valueEvidence", None)
-            assert ours.reconcile(a, b, cat, attr).to_dict() == expected
+            # the orchestrator stamps answers with its own scoring model (1.1 since the Artifacts case);
+            # the port stamps the scoring model of the file it answers from, here 1.0
+            expected.pop("scoringModelVersion", None)
+            got = ours.reconcile(a, b, cat, attr).to_dict()
+            assert got.pop("scoringModelVersion") == d["scoringModelVersion"]
+            assert got == expected
 
 
 def test_reconcile_is_symmetric_and_cached(priors_only):
