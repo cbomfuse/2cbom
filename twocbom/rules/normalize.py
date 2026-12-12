@@ -86,8 +86,14 @@ def _(wm, ra):
         loc = ev[0].location or None
     alg_cid = None
     alg_name = f.get("algorithm")
+    hints = {"parameterSetIdentifier": f.get("size")} if f.get("size") else None
+    if not alg_name and f.get("algorithmRef"):  # name the referenced algorithm before computing identity
+        ref = wm.find(RawAsset, sid=ra.sid, ref=f.get("algorithmRef"))
+        if ref:
+            alg_name = ref[0].name
+            rf = U(ref[0].fields_json)
+            hints = {k: rf.get(k) for k in ("primitive", "parameterSetIdentifier", "curve", "mode", "padding") if rf.get(k)} or None
     if alg_name:
-        hints = {"parameterSetIdentifier": f.get("size")} if f.get("size") else None
         pr = parse_algorithm(str(alg_name), hints, KB)
         if pr.ok:
             alg_cid = pr.descriptor.cid()
